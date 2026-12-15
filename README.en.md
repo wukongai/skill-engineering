@@ -6,6 +6,8 @@
 
 Current stable release: [`1.1.0`](https://github.com/wukongai/skill-engineering/releases/tag/v1.1.0) Native Authoring · Next task: `1.1.1` maintenance tiers and versioning (P2) · local-first · provider-neutral · Apache-2.0
 
+**Product design in the development build** starts with a recurring problem, an outcome or an existing procedure. The assistant checks for reusable tools and explains when one Skill, internal stages or a chain of independently useful Skills fits the work. Review the eight-part requirements canvas, stories, first release and acceptance cases together. Then inspect the exact files before approving a write. See the [worked example in Chinese](skills/skill-engineering/references/product-design.md). This change has not shipped in the stable release.
+
 Skill Engineering is a meta-Skill for creating, auditing, and maintaining Agent Skills. You describe the work you want done. It first decides whether a Skill is justified, then makes responsibilities, trigger boundaries, outputs, risks, and verification explicit. Nothing is written until you approve the plan.
 
 The source working tree now requires architecture review for maintenance: missing declarations block preview, old unreviewed plans cannot apply, and Active updates use the same gate. Requirement decisions, cumulative growth against a whole-review baseline, and known-debt tracking reuse the existing maintenance flow. This increment remains unreleased. See the [maintenance guide](docs/guides/skill-maintenance-standard.md#内部架构审查未发布增量) for scope and evidence limits. The official release remains `1.1.0`.

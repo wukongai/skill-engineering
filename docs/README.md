@@ -4,6 +4,8 @@
 
 ## 当前版本
 
+业务产品定义专项（已写入工作树，未发布）见[需求与验收](specs/2026-12-15-product-design-spec.md)、[实施计划](plans/2026-12-15-product-design-plan.md)、[专项迭代](sprints/2026-12-15-product-design.md)、[架构决定](adr/0014-product-design.md)和[验证记录](testing/2026-12-15-product-design.md)。写入后的[模拟学员端到端测试](testing/2026-12-15-classroom-e2e.md)分别列出真实客户端路径与受限情形。
+
 - 产品定位：[`PRODUCT.md`](PRODUCT.md)
 - 长期原则：[`constitution.md`](constitution.md)
 - 当前架构：[`architecture.md`](architecture.md)

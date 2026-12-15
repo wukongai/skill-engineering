@@ -71,6 +71,10 @@ outputs:
     type: text
     required: false
     contract: "信息足够后比较最相关的 2-3 个产物方案,并给出推荐与取舍。"
+  - name: product_design_summary
+    type: text
+    required: false
+    contract: "创建或扩展时从同一需求生成 8 格画布、用户故事、版本计划与验收测试点。按业务成果判断独立、内部分段或多 Skill 串联。"
   - name: authoring_brief
     type: json-or-text
     required: false
@@ -253,6 +257,8 @@ forbidden:
   - complex_or_commercial_feature_without_spec_and_plan
   - product_history_or_incident_log_inside_root_skill_md
   - version_or_release_claim_without_matching_evidence
+  - generate_candidate_before_design_confirmation_and_acceptance_cases
+  - apply_changed_or_unapproved_target_plans
   - default_create_skill_with_blocking_unknowns
   - artifact_creation_before_discovery_decision
   - product_or_version_scaffold_before_skill_decision_for_new_request
@@ -305,6 +311,8 @@ state:
         - active_source_promotion
 
 scripts:
+  - path: scripts/design_review.py
+    required_flags: []
   - path: scripts/content_gate.py
     required_flags:
       - "--json"
@@ -331,6 +339,9 @@ scripts:
 
 tests:
   regression_cases:
+    - tests/product-design-cases.yaml
+    - tests/fixtures/design-review.json
+    - tests/test_product_design.py
     - tests/test_skill_doctor.py
     - tests/test_evolution.py
     - tests/user-feedback-cases.yaml

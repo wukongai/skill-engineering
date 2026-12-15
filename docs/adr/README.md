@@ -20,3 +20,5 @@ ADR 记录跨版本仍重要的架构取舍。文件名使用 `NNNN-short-title.
 自然语言发现决定：[意图优先的Skill激活](0012-intent-first-skill-activation.md)采用元数据前置、上下文澄清与真实宿主trace，保持名称和现有执行链；本地实现与验证完成，未发布。
 
 - [确认边界与按类型行为检查（ADR0013）](0013-confirmed-boundaries-and-behavior-policy.md)：本轮本地实现决定；保留旧合法计划，不将指纹解释为真人认证。
+
+- [业务审阅和工程执行共用一份需求](0014-product-design.md)保留单入口，区分业务范围、案例、实际文件计划与确认边界。

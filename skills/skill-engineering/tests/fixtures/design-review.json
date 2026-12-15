@@ -1,0 +1,115 @@
+{
+  "brief": {
+    "id": "brief-demo",
+    "schema_version": "1",
+    "goal": "会后整理可追溯的决定与行动项",
+    "mission": "整理会议记录",
+    "target_users": [
+      "项目负责人"
+    ],
+    "owned_capabilities": [
+      "提取明确决定",
+      "识别负责人"
+    ],
+    "excluded_capabilities": [
+      "音频转写",
+      "代发通知"
+    ],
+    "positive_triggers": [
+      "根据记录整理会议纪要"
+    ],
+    "negative_triggers": [
+      "把音频转成文字"
+    ],
+    "inputs": [
+      "原始会议文字记录"
+    ],
+    "outputs": [
+      "按决定、行动项、负责人和未决问题分区的纪要"
+    ],
+    "workflow": [
+      "通读原文",
+      "提取决定",
+      "汇总行动项"
+    ],
+    "acceptance_cases": [
+      "每项决定可查原文，负责人缺失处有标注"
+    ],
+    "drift_signals": [
+      "开始讨论会议外的决策"
+    ],
+    "redirect_strategy": [
+      "交回原业务负责人"
+    ],
+    "stop_conditions": [
+      "没有记录时停下索要原文"
+    ],
+    "verification": [
+      "用有决定和无主行动各一条的会议记录试跑"
+    ],
+    "behavior_cases": [
+      {
+        "id": "record",
+        "category": "success",
+        "given": "周五发布，阿明测试",
+        "expect": "列出发布决定和阿明的测试任务",
+        "must_not": [],
+        "assertions": {
+          "must_include": [
+            "提取明确"
+          ]
+        }
+      },
+      {
+        "id": "missing",
+        "category": "insufficient",
+        "given": "有任务却没有负责人",
+        "expect": "标注负责人缺失",
+        "must_not": [
+          "猜测负责人"
+        ],
+        "assertions": {
+          "must_include": [
+            "信息未提供时明确标注"
+          ]
+        }
+      },
+      {
+        "id": "audio",
+        "category": "negative",
+        "given": "只有音频，要求转写",
+        "expect": "不启动纪要整理",
+        "must_not": [],
+        "assertions": {
+          "must_include": [
+            "输入不是会议记录时停止"
+          ]
+        }
+      }
+    ]
+  },
+  "method": [
+    "只认原文明确的决定，不将讨论意见当作结论"
+  ],
+  "stories": [
+    {
+      "role": "项目负责人",
+      "when": "交来会议记录",
+      "want": "看清已定事项和谁负责",
+      "outcome": "便逐条对照原文核查",
+      "cases": [
+        "record",
+        "missing"
+      ]
+    }
+  ],
+  "deferred": [
+    "跨会议统计"
+  ],
+  "behavior_policy": {
+    "interaction": "single_turn",
+    "uses_tools": false,
+    "has_side_effects": false,
+    "rationale": "只整理文字"
+  }
+}

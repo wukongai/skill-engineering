@@ -1,15 +1,9 @@
 # Discover 阶段
 
-当用户有一个能力想法,但还不确定应该做成什么产物时,使用这个阶段。
+适用新想法、直接要求创建、扩展业务能力及恢复未完成的需求讨论。用户无需选模式或填写空表。
 
-1. 读取 `references/capability-brainstorming.md` 和 `references/selection-matrix.md`。
-2. 先自查已有 Skill、项目规则、scripts、Plugin/runtime、Profile 和相似实现,不要让用户重复盘点机器可见事实。
-3. 信息不足时返回 `needs_discovery`,不得默认推荐创建 Skill。
-4. 一次只问一个会改变产物判断的问题,从真实任务、重复性、AI 判断价值和触发边界开始。
-5. 收集至少一个应该触发和一个不应该触发的相似说法;复杂能力再扩展到 2-5 个。
-6. 信息足够后比较最相关的 2-3 个方案,说明复用价值、维护成本、触发风险、runtime 和安全边界。
-7. 推荐一种选择:不新增、复用已有 Skill、Plugin/runtime、Script、项目规则、Profile、归档/替换或新 Skill。
-8. 用户确认创建/扩展 Skill 后,读取 `references/authoring-brief.md` 形成 Authoring Brief;`goal`、`positive_triggers`、`negative_triggers`、`verification` 任一缺失时保持 `needs_discovery`,只问能补齐缺失字段的问题。
-9. Brief 就绪后,再判断 atomic、orchestrator、router、adapter 或 composite。
-10. 确认创建或扩展 Skill 后，所有 Skill 先进入 mini Product/mini Spec/mini Plan；复杂、生产、商业或多版本 Skill 再升级到完整 Product/版本/Backlog/Spec/Plan 治理。
-11. 涉及 global 暴露、Plugin 启用或外部副作用时先停下确认。
+1. 先读[能力探索](../../references/capability-brainstorming.md)和[选择矩阵](../../references/selection-matrix.md)，只读盘点可见 Skill、项目规则、脚本、Plugin/runtime、Profile、相似实现和失败证据。范围不可见时明说，别推断为不存在。
+2. 从用户已有信息切入。只有痛点就问最近一次卡点，目标清楚就从合格成品倒推做法，已有素材就提取并核对冲突。通常一次一个问题，最多两个紧密相关的问题。始终跳过已知内容。
+3. 用[艾笑 8 格《Skill 需求画布》](../../references/product-design.md)在幕后归纳业务。先找最小可用结果，分清判断标准与执行顺序。至少举一个触发和一个相邻反例，复杂任务扩展到 2–5 个。明确没有相邻项时依[边界确认细则](../../references/boundary-confirmation.md)处理。
+4. 多环节先按[工作流拆分](../../references/workflow-design.md)画图、逐项找复用和独立依据。比较 2–3 个可行方案并推荐一个。只需现有工具、项目规则或一次处理时给出做法，停止创建。判断前不建目录或版本。
+5. 关键缺口保持 `needs_discovery`，只问影响取舍的问题。推荐创建或扩展时主动展示填好的八格与拆分理由，保留建议标记。收束后直接进[设计](../design/INSTRUCTIONS.md)，同一轮补上故事、首版和验收，合并为第一次确认。不要另问一次是否进入设计。

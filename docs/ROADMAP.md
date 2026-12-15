@@ -11,6 +11,7 @@
 | `1.0.0` | Stable | Stable Lifecycle Contract | 本地与远程安装门禁通过，正式发布 |
 | `1.1.0` | Stable | Native Authoring：单安装完整创建、内容门禁、创建评审与自动化测试 | 2026-08-01 正式发布；正式 Tag 用户回归已完成，`passed_with_limitations`、无阻断 |
 | `1.1.1` | Next / P2 | 维护分级与版本管理：小修、功能升级、重构分流与 SemVer 闭环 | 2026-08-01 非计划任务已登记；Handoff 已准备，Spec/Plan 待完成 |
+| 下一兼容功能版（建议 `1.2.0`） | 工作树已验证，未发布 | [业务对话、工作流拆分与测试先行](sprints/2026-12-15-product-design.md) | 待决定合入基线、候选版本及发布范围 |
 | `2.0.0` | 暂停 | Architecture Guardian | 待 `1.1.1` 维护分级与版本管理收口后重新排期 |
 
 当前代码包和最新正式发布版本均为 `1.1.0` Stable（Native Authoring）。发布前 Codex 真实 E2E 与工程门禁已经通过；正式 Tag 的远程安装、新手创建、真实使用、失败修复、维护记录与 undo 已在独立 Codex 项目完成。`1.1.1/2.0` 开发中不表示已发布或可以替代当前 1.x 稳定契约。

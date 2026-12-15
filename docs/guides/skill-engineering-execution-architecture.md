@@ -1,6 +1,6 @@
 # Skill Engineering 执行架构与全生命周期流程图
 
-适用范围：`v1.1.x Native Authoring` 当前实现。
+适用于 Native Authoring 开发工作树，含尚未发布的[业务定义与验收](../specs/2026-12-15-product-design-spec.md)。[返回产品流程](../PRODUCT.md#用户需求流程)
 
 这张图回答三个问题：
 
@@ -24,10 +24,12 @@ flowchart TB
   subgraph CREATE["A. 新建 Skill：Native Authoring 主链路"]
     C0["只读发现<br/>扫描已有 Skill、Script、Plugin、项目规则"]
     C1["能力头脑风暴<br/>一次澄清一个会改变结果的问题"]
+    CD["多环节先画交接图<br/>单个、内部分段或多个独立成果"]
     C2{"产物决策"}
-    CNO["不新增 / 扩展已有能力 / Script / Plugin / 文档"]
-    C3["确认需要 Skill<br/>选择最小架构与治理等级"]
-    C4["Authoring Brief<br/>固定目标、触发、输入输出、边界、安全与验证"]
+    CNO["不新增 / 原样复用 / Script / Plugin / 文档"]
+    C3["自动汇总八格画布<br/>选择最小架构与治理等级"]
+    C4["生成故事、首版规格、暂缓项和验收测试点<br/>复用 Brief 和 mini 治理"]
+    CB{"第一次确认业务稿与测试点"}
     C5["Native Authoring Kernel<br/>直接生成任务专属的完整候选"]
     C6["Content Completion Gate<br/>阻断骨架、占位符、空资源、断链和凭证风险"]
     C7["Portable Creation Review<br/>检查触发、指令、资源、安全与可验证性"]
@@ -35,7 +37,7 @@ flowchart TB
     CINC["candidate_incomplete<br/>指出内容缺口并回到对应根因层修复"]
     C9["Native Plan Preview<br/>固定 candidate、target、manifest、fingerprint 和评审结果"]
     CREADY["candidate_ready<br/>用户看到将创建的真实文件和影响"]
-    C10{"用户是否明确批准<br/>写入同一份未漂移计划"}
+    C10{"第二次确认写入预览<br/>用户是否明确批准<br/>写入同一份未漂移计划"}
     CPAUSE["保持预览状态<br/>不写入目标目录"]
     C11["Apply<br/>只写计划内文件"]
     C12["Verify + Skill Self Test<br/>检查写入结果、门禁、评审和声明式测试"]
@@ -48,11 +50,14 @@ flowchart TB
     CNEED["needs_improvement<br/>记录失败模式、预期行为和回归证据"]
 
     C0 --> C1
-    C1 --> C2
+    C1 --> CD --> C2
     C2 -->|"不需要 Skill"| CNO
     C2 -->|"需要 Skill"| C3
     C3 --> C4
-    C4 --> C5
+    C4 --> CB
+    CB -->|"待补或修订"| C1
+    CB -->|"通过，新建"| C5
+    CB -->|"通过，扩展已有"| M0
     C5 --> C6
     C6 --> C7
     C7 --> C8

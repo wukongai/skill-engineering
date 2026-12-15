@@ -14,6 +14,16 @@ Doctor 不可用时,不得阻断 portable 创建评审。
 
 创建前的边界提案、确认与按能力文本案例按[边界确认细则](boundary-confirmation.md)执行；新 Native Preview 冻结确认与策略，写后评审不补造用户批准。
 
+## 复用动笔前的验收测试点
+
+维护 Skill Engineering 自身时，使用[产品定义场景](../tests/product-design-cases.yaml)逐项试走。新建的业务 Skill 只复用自身验收。
+
+从[画布与故事](product-design.md)按案例编号带回同一份输入、期望和禁止项，不能有了候选才反推宽松标准。每一项标注已通过、失败、未运行或不适用及依据。
+
+- 候选正文断言随原 Brief 进入 Native Preview，或随变更边界进入维护审查。失败先修候选。
+- 有确定性脚本时把可运行输入、退出码和预期输出加入自测清单。其余案例由宿主按原样本试跑，逐项核对实际产物。需要正式评测时按[评测标准](evaluation-standard.md)转换成评测集，引用真实运行结果，隔离开发样本和保留集。
+- 链路分别列单项、完整交接、新会话续跑和中途失败。内容门禁、脚本自测、模拟样例、真实任务各报各的结果。证据不足标明尚未验证实际效果。
+
 ## 写后流程(固定顺序)
 
 1. Content Completion Gate 复跑(`scripts/content_gate.py` 或 Agent-native 等价清单);

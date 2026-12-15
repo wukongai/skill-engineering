@@ -370,3 +370,29 @@ def test_apply_failure_cleans_only_unique_temporary_directory(
         for item in target.parent.iterdir()
         if item.name.startswith(".meeting-summary.skill-plan-") and item != unrelated
     ]
+
+
+def test_business_review_reuses_native_cases_without_changing_the_plan_format(tmp_path):
+    data = json.loads(
+        (NATIVE_PLAN.parents[1] / "tests/fixtures/design-review.json").read_text(encoding="utf-8")
+    )
+    project = tmp_path / "project"
+    brief_path = _write_brief(project)
+    brief_path.write_text(json.dumps(data["brief"]), encoding="utf-8")
+    review = subprocess.run(
+        [sys.executable, "-I", "-S", str(NATIVE_PLAN.with_name("design_review.py"))],
+        input=json.dumps(data), text=True, capture_output=True, check=True,
+    )
+    assert "验收测试点" in review.stdout
+    candidate = _write_candidate(tmp_path / "isolated")
+    target = project / ".agents/skills/meeting-summary"
+    target.parent.mkdir(parents=True)
+    plan = tmp_path / "plan.json"
+    result = _preview(project, candidate, target, plan)
+    assert result.returncode == 0, result.stderr
+    frozen = json.loads(plan.read_text(encoding="utf-8"))
+    assert frozen["brief"]["behavior_cases"] == data["brief"]["behavior_cases"]
+    assert frozen["behavior_tests"]["passed"] == 3
+    assert "stories" not in frozen["brief"] and not target.exists()
+    assert _run("apply", "--plan", plan, "--candidate", candidate, "--target", target).returncode == 0
+    assert _run("verify", "--plan", plan, "--target", target).returncode == 0

@@ -6,6 +6,7 @@
 
 | 能力域 | 功能 | 当前状态 | 目标版本 | 主要入口/证据 |
 |---|---|---|---|---|
+| Discover / Design | 业务画布、故事、版本、前置用例、单项与串联判断 | 工作树已写入，课堂试跑有限制 | 下一兼容功能版 | [业务示例](../skills/skill-engineering/references/product-design.md) · [验证记录](testing/2026-12-15-product-design.md) |
 | Discover | 自查已有 Skill/Script/Plugin/规则 | 已交付 | 1.0 稳定 | `decide`、PRODUCT、Spec |
 | Decide | 逐步澄清并判断产物类型 | 已交付 | 1.0 稳定 | `decide`、decision tests |
 | Create | 最小架构选择与完整 Skill 候选 | 已交付 | 1.0 稳定 | `create` |

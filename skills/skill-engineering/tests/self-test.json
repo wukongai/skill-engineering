@@ -40,6 +40,19 @@
         "usage:"
       ],
       "timeout_seconds": 10
+    },
+    {
+      "id": "business-design-review",
+      "script": "scripts/design_review.py",
+      "stdin": "tests/fixtures/design-review.json",
+      "expected_exit": 0,
+      "stdout_contains": [
+        "格 4｜核心方法与判断标准",
+        "v1.0 本轮必做",
+        "验收测试点",
+        "不触发"
+      ],
+      "timeout_seconds": 10
     }
   ]
 }

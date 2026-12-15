@@ -16,8 +16,8 @@
 
 | 用户意图与常见表达 | 后续入口 |
 |---|---|
-| 创建、编写、封装技能包或可复用指令流程；构想反复使用的小助手 | [能力探索](capability-brainstorming.md)、[产物选择](selection-matrix.md)和[发现阶段](../stages/discover/INSTRUCTIONS.md)；确认需要 Skill 后回到根入口的 Native Authoring 路线。 |
-| 修改、补能力、升级、重构、越改越乱，或已有 Skill 调用失败 | [维护协议](maintenance-protocol.md)和[维护审查阶段](../stages/review/INSTRUCTIONS.md)；沿用原架构审查与同一维护计划。 |
+| 创建、编写、封装技能包或可复用指令流程；构想反复使用的小助手 | [能力探索](capability-brainstorming.md)、[产物选择](selection-matrix.md)和[发现阶段](../stages/discover/INSTRUCTIONS.md)；推荐创建时进入[设计](../stages/design/INSTRUCTIONS.md)，合并确认业务稿后回到原生创建路线。 |
+| 修改、补能力、升级、重构、越改越乱，或已有 Skill 调用失败 | [维护协议](maintenance-protocol.md)和[维护审查阶段](../stages/review/INSTRUCTIONS.md)；业务扩展先补[产品定义](product-design.md)，原边界内小修按维护路径直接审查。沿用原架构审查与同一维护计划。 |
 | 检查、评审、体检、测试、排查 Skill 的入口、边界、架构、失败处理或行为 | [检查阶段](../stages/doctor/INSTRUCTIONS.md)；涉及真实行为比较时再读[评测规范](evaluation-standard.md)和[评测阶段](../stages/evaluate/INSTRUCTIONS.md)。 |
 
 激活只决定读取哪套已有流程。创建仍需发现与 Native Authoring，维护仍需隔离候选和架构门；预览、同一计划应用、验证和审批边界按[根入口](../SKILL.md)执行。模糊表达本身不构成写入批准，既有有效授权也不因换一种说法而丢失。

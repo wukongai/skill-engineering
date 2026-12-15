@@ -21,6 +21,10 @@ flowchart TD
   D6 --> D9
 
   D1 --> S["references/selection-matrix.md"]
+  D1 --> PD["references/product-design.md"]
+  D2 --> PD
+  PD --> WF["references/workflow-design.md"]
+  PD --> DR["scripts/design_review.py"]
   D1 --> AB["references/authoring-brief.md"]
   D2 --> AB
   D2 --> A["references/authoring-standard.md"]
@@ -52,7 +56,10 @@ flowchart TD
 | `agents/openai.yaml` | UI 元数据和默认 prompt。 | agent UI 展示 skill 时使用。 |
 | [自然语言激活与承接](activation-routing.md)（`references/activation-routing.md`） | 创建、维护、检查的对象判断、上下文省略与反触发边界。 | 用户未说产品名、表达模糊或任务对象需要确认时读。 |
 | `references/selection-matrix.md` | 判断该做 skill、plugin、script、doc、profile 还是 no-op。 | 任何创建动作之前读。 |
-| `references/authoring-brief.md` | Authoring Brief 业务字段、就绪判定、脱敏和保存格式。 | 用户确认创建后、生成候选前必读。 |
+| `references/product-design.md` | 八格、故事、版本与验收的业务稿。 | 探索与设计共用。 |
+| `references/workflow-design.md` | 拆分依据、交接与恢复。 | 多环节按需加载。 |
+| `scripts/design_review.py` | 只读检查业务稿并输出可读摘要。 | 第一次确认前由宿主运行。 |
+| `references/authoring-brief.md` | Authoring Brief 业务字段、就绪判定、脱敏和保存格式。 | 推荐创建或扩展时读取。 |
 | [边界确认细则](boundary-confirmation.md)（`references/boundary-confirmation.md`） | 做/不做/完成条件的提案与确认、意图变化处理、严格输入、按能力文本案例及旧计划兼容的唯一细则源。 | 创建、维护边界判定或审核文本案例时读。 |
 | `references/content-completion-gate.md` | 内容完整性阻断规则、Agent-native 等价清单和语义检查。 | 候选预览/Apply 前必读。 |
 | `references/creation-review.md` | 写后流程、创建评审反馈模板、六态状态机和创建后自动化测试。 | 新建 Skill 写入后必读。 |

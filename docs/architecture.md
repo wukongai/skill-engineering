@@ -4,6 +4,8 @@ Product intent and long-term invariants live in `PRODUCT.md` and `constitution.m
 
 Skill Engineering has three layers.
 
+The [product design decision](adr/0014-product-design.md) keeps one Skill entry point. Discovery derives the conversation from available evidence and chooses deliverables independently. Design projects the existing Brief and mini governance into a user review. The optional portable renderer checks coverage before authoring. It cannot approve writes or prove semantic quality. The host compares the reviewed business summary on resume, while Native or maintenance plans bind actual files per target. See the [execution diagram](guides/skill-engineering-execution-architecture.md).
+
 Versioned architecture direction:
 
 - `0.1.x` supplies the local deterministic lifecycle baseline.

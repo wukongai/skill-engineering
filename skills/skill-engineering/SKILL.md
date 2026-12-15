@@ -11,7 +11,7 @@ description: 创建、维护或检查 Agent Skill（技能包、可复用 AI 指
 
 1. 先按[自然语言激活与承接](references/activation-routing.md)确认对象,再识别 create、improve、evolve、audit、evaluate、govern、install、inventory 或 resume 意图。
 2. 自动完成只读检查:扫描已有 Skill、读取项目约束、判断产物类型和建议安装范围。
-3. 一次只问会改变结果的必要问题;通常问 1 个,最多同时列 3 个。
+3. 已有材料直接复用。通常一次问 1 个关键问题，只有两个缺口紧密相连时才一起问，最多 2 个。
 4. 每一步先说明“结果、对用户的影响、下一步”,不要复述工具过程,然后自动进入下一阶段。
 5. 默认只生成“变更计划”;写入、安装、Global、Plugin/runtime 或外部副作用必须停在明确确认点。
 6. 执行后自动验证,先用自然语言说明是否成功;维护或发布记录只作为可选技术详情和安全撤销依据。
@@ -21,10 +21,11 @@ description: 创建、维护或检查 Agent Skill（技能包、可复用 AI 指
 ## 能力路由
 
 - 新需求或需求还模糊:先读取 `references/capability-brainstorming.md`、`references/selection-matrix.md` 与 `stages/discover/INSTRUCTIONS.md`;自查已有能力,一次问一个关键问题,比较 2-3 个产物方案。信息不足保持 `needs_discovery`,不得默认创建 Skill。
-- 创建 Skill:先读 `references/mini-governance.md`、`references/boundary-contract.md`、[边界确认细则](references/boundary-confirmation.md)、`references/authoring-brief.md`、`references/authoring-standard.md` 与 `stages/design/INSTRUCTIONS.md`;能力判断完成后保存脱敏 mini 治理，提案并确认做/不做/完成条件，按能力登记文本案例，再由 Native Authoring Kernel 直接生成完整候选，不依赖官方 `skill-creator`、宿主专用作者 Skill 或独立 Python CLI，快速交付最小但完整的可用候选。候选先落隔离目录并运行 `scripts/native_plan.py preview`;确认记录随新预览冻结，用户批准实际文件后只对同一 plan/candidate/target 执行 `apply`、`verify` 和 `scripts/skill_self_test.py`。宿主差异先读 `references/host-adapters/common-capabilities.md`。
+- 业务定义与拆分（创建或扩展必经）:由[探索](stages/discover/INSTRUCTIONS.md)接住痛点、目标或完整做法。需要 Skill 时自动整理[8 格需求画布、用户故事、v1.0 版本计划和验收测试点](references/product-design.md)，交[设计](stages/design/INSTRUCTIONS.md)一次确认。多环节按[工作流拆分](references/workflow-design.md)判断用户需要一个、一个内部分段或多个串联。Skill Engineering 自身保持一个入口。
+- 创建 Skill:先读 `references/mini-governance.md`、`references/boundary-contract.md`、[边界确认细则](references/boundary-confirmation.md)、`references/authoring-brief.md`、`references/authoring-standard.md` 与 `stages/design/INSTRUCTIONS.md`;能力判断完成后保存脱敏 mini 治理，复用第一次确认的做/不做/完成条件与测试点，按能力登记文本案例，再由 Native Authoring Kernel 直接生成完整候选，不依赖官方 `skill-creator`、宿主专用作者 Skill 或独立 Python CLI，快速交付最小但完整的可用候选。候选先落隔离目录并运行 `scripts/native_plan.py preview`;确认记录随新预览冻结，第二次审阅写入预览，用户批准实际文件后只对同一 plan/candidate/target 执行 `apply`、`verify` 和 `scripts/skill_self_test.py`。宿主差异先读 `references/host-adapters/common-capabilities.md`。
 - 体检或回归验证（包括“从远程安装后测试创建到检查闭环”）:运行 `skill-engineering audit`。比较 baseline/candidate 真实行为结果时,先用 `skill-engineering validate-eval-suite`,再运行 `skill-engineering evaluate`;同时读取 `references/evaluation-standard.md` 与 `stages/evaluate/INSTRUCTIONS.md`。
 - 安装或治理:读取 `references/install-governance.md` 与 `stages/install-audit/INSTRUCTIONS.md`,先完成安全和范围判断;多项目/Profile/Global 分发交给 Agent Skill Hub。自进化 Canary 只通过 `skill-engineering release-plan --channel canary` 进入明确项目。
-- 修改已有 Skill:读取 `references/maintenance-protocol.md`、[边界确认细则](references/boundary-confirmation.md)、`references/rule-authoring.md` 与 `stages/review/INSTRUCTIONS.md`;先收集失败模式、预期行为和回归证据,确认根因层级与本轮边界是否变化，再把独立候选目录交给 `skill-engineering improve`。计划声明维护目标、baseline、验收集合、最大修复轮数和延后债务；展示 diff、复杂度、阻断与收敛门。批准后用同一 plan id 应用并运行 `verify-improvement`;趋势和撤销使用 `maintenance-history` / `undo-improvement`。
+- 修改已有 Skill:扩展业务能力时先走上述业务定义，原边界内小修不重做画布。读取 `references/maintenance-protocol.md`、[边界确认细则](references/boundary-confirmation.md)、`references/rule-authoring.md` 与 `stages/review/INSTRUCTIONS.md`;先收集失败模式、预期行为和回归证据,确认根因层级与本轮边界是否变化，再把独立候选目录交给 `skill-engineering improve`。计划声明维护目标、baseline、验收集合、最大修复轮数和延后债务；展示 diff、复杂度、阻断与收敛门。批准后用同一 plan id 应用并运行 `verify-improvement`;趋势和撤销使用 `maintenance-history` / `undo-improvement`。
 - 维护架构审查:维护已有 Skill 时读取 `stages/architecture-review/INSTRUCTIONS.md`，新预览必须提供 `--architecture-review PATH`；普通小修保持轻量，缺声明或未审查旧计划不能应用；全新创建继续 Native Authoring。
 - 让 Skill 自进化:读取 `references/evolution-standard.md` 与 `stages/evolve/INSTRUCTIONS.md`;自动导入脱敏 SkillRun、按阈值生成 proposal、构建 development/holdout 数据集并准备四类 CandidateJob。宿主 Agent 只在各 job 的 `source/` 内生成候选,随后登记、提交真实 rollout 结果、自动评测和 Pareto 推荐。推荐候选自动保存不可变版本并进入 Shadow;Canary/Active 先展示 Release Plan,只有用户明确批准才发布。
 - 已确认创建或正在维护的 Skill:先读取 `references/mini-governance.md`，确保 mini Product、mini Spec、mini Plan 已存在；复杂、生产、商业或多版本 Skill 再读取 `references/development-governance.md` 与 `stages/project-governance/INSTRUCTIONS.md`，盘点 Product、Architecture、Roadmap、Backlog、Task、Spec、Plan、ADR、Sprint、Daily Log、Version 和 Changelog 的等价事实源。简单 Skill 保持轻量，不强塞完整项目模板。

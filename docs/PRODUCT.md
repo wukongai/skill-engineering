@@ -61,12 +61,17 @@ Skill Engineering 的核心竞争力是“架构优先的快速生成 + 全生�
 ```text
 用户描述需求
   -> 自查已有 Skill / Script / Plugin / 项目规则
-  -> 一次一个问题澄清真实任务
+  -> 按痛点、目标或已有资料补关键缺口，已知不重问
+  -> 多环节先画图，逐项判断复用、内部步骤或独立交付
   -> 比较 2-3 个产物方案
   -> 决定不新增 / 扩展已有 / Script / Plugin / Skill
-  -> 确认需要 Skill 后形成 mini Product / mini Spec / mini Plan
-  -> 复杂或商业 Skill 再升级进入完整 Product / 版本 / Backlog / Spec / Plan
+  -> 需要开发时用 mini Product / mini Spec / mini Plan 形成业务稿
+  -> 第一次确认 8 格需求画布、故事、规格、版本与验收测试点
+  -> 按风险展开工程治理，在隔离区制作候选并检查
+  -> 第二次确认真实写入预览，按原计划应用、验证、自测和试用
 ```
+
+[业务产品定义专项](specs/2026-12-15-product-design-spec.md)在开发版实施。Skill Engineering 自身只有一个入口。用户从哪里开始决定补问什么，独立交付价值决定要做几个 Skill，复杂度和维护周期决定文档与回归深度。一次性任务或已有工具足够时，可以在产物判断处结束。
 
 “恢复一个已经存在的 Skill 产品”是另一种入口，可以先读取 Product、版本和当前 Sprint；不能把这个恢复流程套在尚未判断是否需要 Skill 的新需求上。
 

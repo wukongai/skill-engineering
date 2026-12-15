@@ -6,6 +6,8 @@
 
 当前稳定版本：[`1.1.0`](https://github.com/wukongai/skill-engineering/releases/tag/v1.1.0) Native Authoring · 下一任务：`1.1.1` 维护分级与版本管理（P2） · local-first · provider-neutral · Apache-2.0
 
+**开发版的产品定义流程**在[业务对话示例](skills/skill-engineering/references/product-design.md)中演示。只说痛点、有目标但说不清做法、已有完整流程都可以开始。工具先查已有能力，给出复用、一个 Skill、内部分段或多个 Skill 串联的理由。确需开发时，你先看填好的 8 格需求画布、故事、首版和验收例子，再看隔离候选的写入预览。此增量尚未随稳定版发布。
+
 <!-- Stable positioning regression: rapidly create Agent Skills that are engineered from the first version through architecture-first rapid generation and lifecycle protection. -->
 
 Skill Engineering 是一个帮助你创建、检查和长期维护 Agent Skill 的元 Skill。你只需要说出自己想完成什么，它会先判断是否真的需要 Skill，再把职责、触发边界、输出、风险和验证方式说清楚；你确认以后才写入。

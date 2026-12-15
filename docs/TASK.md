@@ -4,6 +4,14 @@
 正式 Tag 的完整新手用户回归已在独立 Codex 项目完成。`1.1.1` 维护分级与版本管理
 已获准启动；`2.0.0` Architecture Guardian Phase 1 暂停，保持开发预览。
 
+## 业务产品定义与工程交付
+
+- [x] 对照第 04、09、11 关完成需求核对，制定[规格](specs/2026-12-15-product-design-spec.md)、[计划](plans/2026-12-15-product-design-plan.md)与[专项迭代](sprints/2026-12-15-product-design.md)。
+- [x] 建立先失败再实现的回归，完成对话引导、八格与版本摘要、只读审阅和分环节交接。隔离候选通过独立审查。
+- [x] 曾按要求保留预览。用户随后批准写入，已按同一计划应用并通过正式复验。见[维护记录及回退范围](testing/2026-12-15-product-design.md#项目写入与复验)。
+- [x] 从本机安装入口模拟不同学员，核对实际成品、停止条件和恢复行为。详见[课堂端到端测试](testing/2026-12-15-classroom-e2e.md)。
+- [ ] 跟踪[自然语言入口和目录权限](BACKLOG.md#课堂试跑后的入口与目录问题)。本次只同步源码，版本发布另行决定。
+
 ## Done：自然语言与模糊语义自动激活
 
 - [x] IA-0：350项基线、隔离副本、[需求合同](specs/2026-10-29-implicit-skill-activation-spec.md)、[实施计划](plans/2026-10-29-implicit-skill-activation-plan.md)、[专项迭代](sprints/2026-10-29-implicit-skill-activation.md)已落地。

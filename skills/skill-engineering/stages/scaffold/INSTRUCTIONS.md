@@ -1,6 +1,6 @@
 # Scaffold 阶段
 
-只有设计和 Authoring Brief 被确认后才使用这个阶段。
+首次确认[设计稿与验收测试点](../design/INSTRUCTIONS.md)并核对 Authoring Brief 后才生成隔离候选。新建走以下预览。扩展已有目标走[维护审查](../review/INSTRUCTIONS.md)。
 
 按 Brief 直接生成完整候选,而不是先搭骨架再补内容:
 
@@ -22,6 +22,7 @@
 ```bash
 python3 scripts/native_plan.py preview \
   --project <项目> --brief-id <已保存 Brief id> \
+  --boundary-confirmation <已确认的当前边界文件> \
   --candidate <隔离候选> --target <正式目标> --plan <plan.json> --json
 
 # 用户看过实际文件并明确确认后

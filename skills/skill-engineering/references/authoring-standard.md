@@ -15,6 +15,7 @@
 
 ## 完整候选生成(1.1 Native Authoring)
 
+- 按[产品定义](product-design.md)核对首次确认和验收点。未确认前只整理需求与测试，不动笔生成候选。多环节按[工作流拆分](workflow-design.md)先验专职成品再接总控。
 - 先按[边界确认细则](boundary-confirmation.md)提出做/不做/完成条件并绑定用户明确表达，按任务能力安排文本案例；不把参考文章变成所有 Skill 的每轮主持流程。
 - 候选必须按 Authoring Brief 直接生成任务专属内容,不依赖官方 `skill-creator` 或其他宿主专用 Creator。
 - 不得先把空骨架写入正式目标,再把补内容留给用户或下一次任务;候选一律先落隔离候选目录。
